@@ -1,0 +1,11 @@
+-- Tạo bảng users
+CREATE TABLE users (
+    id INT(11) AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL,
+    password VARCHAR(255) NOT NULL
+);
+
+-- Thêm tài khoản Admin mặc định
+-- Username: admin
+-- Password: 123456(đã mã hóa MD5 cho đơn giản, thực tế nên dùng password_hash)
+INSERT INTO users (username, password) VALUES ('admin', 'e10adc3949ba59abbe56e057f20f883e');

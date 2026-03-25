@@ -1,0 +1,380 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary-color: #e74c3c;
+    --primary-dark: #c0392b;
+    --dark-bg: #1a1a1a;
+    --light-bg: #f8f9fa;
+    --text-color: #333;
+    --text-light: #666;
+    --white: #ffffff;
+    --shadow: 0 10px 30px rgba(0,0,0,0.08);
+    --radius: 12px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--light-bg);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+header {
+    background-color: var(--dark-bg);
+    background-image: url('123.png'), url('123.jpg'); /* Thử cả 2 đuôi file */
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    padding: 100px 0;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* Tạo lớp phủ đen mờ để chữ dễ đọc hơn */
+header::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.4));
+    z-index: 1;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* Đưa nội dung chữ lên trên lớp phủ */
+header .container {
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    margin: 0;
+    color: var(--white);
+    font-size: 48px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+header p {
+    font-size: 18px;
+    opacity: 0.9;
+    margin-top: 10px;
+    font-weight: 300;
+}
+
+/* Contact Info in Header - Thiết kế tinh tế */
+.header-contact {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.contact-icon img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+.contact-icon:hover img {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.product-card {
+    background: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+}
+
+.product-info {
+    padding: 20px;
+    text-align: center;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-name {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-color);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.product-price {
+    color: var(--primary-color);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.btn-buy {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: 0.3s;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.btn-buy:hover {
+    background-color: var(--primary-dark);
+    transform: scale(1.05);
+}
+
+/* CSS cho thanh danh mục (Hamburger Menu) */
+.category-menu-wrapper {
+    /* Reset vị trí để dùng Flexbox trong header */
+    position: static !important;
+    margin: 0 !important;
+}
+
+.hamburger-btn {
+    background-color: rgba(255,255,255,0.1) !important;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.2) !important;
+    color: white;
+    padding: 8px 15px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.hamburger-btn:hover {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+.category-nav {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 20px;
+    background-color: #fff;
+    min-width: 220px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    z-index: 100;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: left;
+}
+
+.category-nav.show {
+    display: block;
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+.category-nav a {
+    color: var(--text-color);
+    padding: 12px 20px;
+    text-decoration: none;
+    display: block;
+    border-bottom: 1px solid #f1f1f1;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.category-nav a:last-child {
+    border-bottom: none;
+}
+
+.category-nav a:hover {
+    background-color: #fff5f5;
+    color: var(--primary-color);
+    padding-left: 25px; /* Hiệu ứng trượt nhẹ */
+}
+
+.category-nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* CSS cho thanh tìm kiếm */
+.search-container {
+    position: static !important;
+    transform: none !important;
+    margin: 0 20px !important;
+    flex-grow: 1;
+    max-width: 500px;
+}
+
+.search-box {
+    width: 100%;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 30px;
+    outline: none;
+    font-size: 14px;
+    background: rgba(255,255,255,0.9);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.search-box:focus {
+    background: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Hộp gợi ý tự động */
+.suggestion-list {
+    border-radius: 12px;
+    margin-top: 5px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border: none;
+    background: white;
+}
+
+.suggestion-item {
+    padding: 12px 20px;
+    font-size: 14px;
+}
+
+.suggestion-item:hover {
+    background-color: #f8f9fa;
+    color: var(--primary-color);
+}
+
+/* Nút giỏ hàng */
+.cart-btn {
+    position: static !important;
+    background: rgba(255,255,255,0.1) !important;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.2) !important;
+    padding: 8px 20px !important;
+    border-radius: 30px !important;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cart-btn:hover {
+    background: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: white !important;
+}
+
+/* Top Bar Navigation (Chứa Menu, Search, Cart) */
+.top-nav {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+/* Footer */
+footer {
+    background: var(--dark-bg) !important;
+    color: rgba(255,255,255,0.7);
+    padding: 40px 0 !important;
+    font-size: 14px;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .top-nav {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+    .search-container {
+        width: 100%;
+        margin: 0 !important;
+    }
+    .category-nav {
+        top: 100%;
+        left: 0;
+        width: 100%;
+    }
+}
+
+/* --- STYLE CHO PHẦN SẢN PHẨM BÁN CHẠY (MỚI) --- */
+.best-seller-section {
+    background: linear-gradient(135deg, #ffffff 0%, #fff0f0 100%); /* Nền chuyển màu nhẹ */
+    border: 2px solid #e74c3c; /* Viền màu đỏ chủ đạo */
+    border-radius: 20px; /* Bo tròn góc */
+    padding: 40px 30px; /* Khoảng cách bên trong */
+    margin-bottom: 80px; /* Khoảng cách lớn với phần sản phẩm bên dưới */
+    box-shadow: 0 10px 30px rgba(231, 76, 60, 0.15); /* Đổ bóng màu đỏ nhạt */
+    position: relative;
+}
+
+/* Trang trí tiêu đề cho hoành tráng */
+.best-seller-section h2 {
+    text-align: center; /* Căn giữa */
+    font-size: 32px;
+    color: #c0392b;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+    border-bottom: 3px solid #e74c3c;
+    display: inline-block;
+    padding-bottom: 10px;
+    /* Căn giữa khối tiêu đề */
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
